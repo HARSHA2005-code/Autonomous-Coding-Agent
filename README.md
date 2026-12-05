@@ -1,183 +1,473 @@
-# Autonomous Coding Agent
 
-[QualityMax ecosystem](https://github.com/Quality-Max/qualitymax) · [Testing documentation](https://docs.qualitymax.io/)
+<div align="center">
 
-This is a separate sandbox coding-agent example. Its demo and provider prerequisites are documented below; it is not the hosted QualityMax platform source. Sandbox and model usage may incur provider charges.
+# 🤖 Autonomous Coding Agent with Sandbox
 
-An autonomous coding agent that clones a repository, plans a task, and implements it inside an isolated cloud sandbox — with a streaming Next.js frontend that shows every command, file edit, and thought in real time.
+### An AI-powered autonomous software development agent
 
-Think Codex, Jules, or Devin: give it a repo URL and a task description, watch it work.
+Give it a GitHub repository URL and a coding task. The agent independently plans, writes, edits, and executes code inside an isolated cloud sandbox while streaming its progress in real time.
 
-## Demo
+**Built with Next.js, TypeScript, Vercel AI SDK, E2B Cloud Sandbox, and multiple LLM providers.**
 
-![Autonomous Coding Agent cloning its own repository, planning, running commands, and describing itself](docs/demo.gif)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![E2B](https://img.shields.io/badge/E2B-Cloud%20Sandbox-purple)](https://e2b.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?logo=tailwindcss)](https://tailwindcss.com/)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-_Pointed at its own repo: it clones the code into a cloud sandbox, lays out a plan, runs commands, reads the source, and streams a description back — live._ [Watch the full-quality MP4](docs/demo.mp4) · try it yourself on the **[live demo](https://autonomous-coding-agent-five.vercel.app)** (bring your own keys).
+</div>
 
-## Features
+---
 
-- **Bring your own key (BYOK)** — enter your own E2B + LLM keys in the UI (stored only in your browser); a public deployment runs entirely on the visitor's own credentials, with no server-side secrets
+## 🚀 Project Overview
 
-- **Autonomous coding** — clones repos, installs packages, runs commands, reads and writes files
-- **Task planning** — the agent records a step-by-step plan up front (`update_plan`) and keeps it live as it works; the Plan tab shows each step's status with a progress bar
-- **Fast Apply** — applies targeted code edits by regenerating only the changed region (à la Cursor)
-- **Multi-provider LLM** — Anthropic (Claude Opus 4.8), OpenAI (GPT-5), Google (Gemini 3), and Cerebras (gpt-oss-120b at ~1000+ tok/s); switch per-session from the UI
-- **Vision recognition (Cerebras × Gemma 4)** — the `/recognize` page reads a screenshot of any app with `gemma-4-31b` on Cerebras and writes a Playwright test from the pixels (speed + cost shown), then hands it straight to the coding agent
-- **Streaming UI** — every tool call (command + output, file contents, diffs) streams in real time
-- **MCP integration** — connect any MCP server from the UI; Linear is pre-configured via env var
-- **Live preview** — `expose_port` surfaces a public URL for any server the agent starts, shown in an embedded iframe
-- **Live desktop preview (noVNC)** — click **Desktop** in the preview pane to open the running app in a real Chrome browser, streamed over noVNC from a **separate** desktop sandbox (the coding sandbox is untouched). User-initiated and spun up on demand; torn down with the session
-- **Workspace panel** — Plan / Files / Preview tabs: follow the plan, browse and view every file the agent touched, and switch the preview between the page iframe and the live desktop stream
+The Autonomous Coding Agent is an AI-powered software development system that automates coding tasks using large language models and isolated cloud execution environments.
 
-## Prerequisites
+Users provide a GitHub repository URL and describe a coding task. The agent analyzes the repository, creates an execution plan, modifies source files, executes terminal commands, and verifies changes inside an isolated E2B cloud sandbox.
 
-- Node.js 18+
-- An [E2B API key](https://e2b.dev/docs/getting-started/api-key)
-- At least one LLM API key (Anthropic, OpenAI, Google, or Cerebras)
+A streaming Next.js interface displays the agent's activities, command outputs, file changes, and execution progress in real time.
 
-## Quick start
+The project demonstrates how autonomous AI agents can assist developers with software engineering tasks.
+
+## ✨ Key Features
+
+### 1. Autonomous Coding
+- Clones GitHub repositories.
+- Understands existing project files.
+- Generates and modifies source code.
+- Installs required packages.
+- Executes terminal commands.
+
+### 2. AI Task Planning
+- Creates step-by-step execution plans.
+- Tracks task progress.
+- Updates individual task statuses.
+- Displays progress through an interactive Plan tab.
+
+### 3. Isolated Cloud Sandbox
+- Uses E2B cloud sandbox infrastructure.
+- Executes code inside isolated Linux environments.
+- Provides filesystem and terminal access.
+- Automatically cleans up idle sandboxes after 10 minutes.
+
+### 4. Multiple AI Model Providers
+Supports multiple LLM providers:
+
+- Anthropic Claude
+- OpenAI GPT
+- Google Gemini
+- Cerebras
+
+Users can switch providers and models through the application interface.
+
+### 5. Fast Apply
+- Performs targeted code modifications.
+- Regenerates only the required code regions.
+- Reduces unnecessary file rewriting.
+
+### 6. Real-Time Streaming Interface
+- Displays agent activities live.
+- Shows terminal commands and outputs.
+- Displays file modifications and code diffs.
+- Provides an interactive workspace.
+
+### 7. MCP Integration
+- Connects external Model Context Protocol servers.
+- Supports custom MCP server configuration.
+- Includes pre-configured Linear integration through environment variables.
+
+### 8. Live Application Preview
+- Exposes application ports through public preview URLs.
+- Displays running applications inside an embedded iframe.
+- Supports real Chrome browser preview through noVNC.
+- Uses a separate desktop sandbox for browser preview.
+
+### 9. Vision Recognition
+- Uses Cerebras and Gemma 4.
+- Analyzes application screenshots.
+- Generates Playwright tests based on visual input.
+- Connects generated tests to the coding agent workflow.
+
+### 10. Interactive Workspace
+Includes three major workspace tabs:
+
+- **Plan:** View task breakdown and progress.
+- **Files:** Browse and inspect modified files.
+- **Preview:** View the running application.
+
+---
+
+## 🏗️ System Architecture
+
+The application follows an agent-based architecture.
+
+```text
+             USER
+               |
+               v
+       GitHub Repository URL
+               |
+               v
+        Coding Task Input
+               |
+               v
+       +---------------+
+       | Next.js UI    |
+       |               |
+       | Task Interface|
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | Agent API     |
+       |               |
+       | Vercel AI SDK |
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | LLM Router    |
+       |               |
+       | Claude / GPT  |
+       | Gemini /      |
+       | Cerebras      |
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | Agent Planning|
+       |               |
+       | Task Breakdown|
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | E2B Sandbox   |
+       |               |
+       | Clone Repo    |
+       | Execute Code  |
+       | Modify Files  |
+       | Run Commands  |
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | Live Streaming|
+       |               |
+       | Commands      |
+       | File Changes  |
+       | Execution Logs|
+       +-------+-------+
+               |
+               v
+       +---------------+
+       | Final Result  |
+       |               |
+       | Code Changes  |
+       | Preview       |
+       +---------------+
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Frontend and backend framework |
+| TypeScript | Type-safe development |
+| Vercel AI SDK v6 | AI agent and streaming integration |
+| E2B SDK | Isolated cloud sandbox execution |
+| Anthropic Claude | AI coding provider |
+| OpenAI GPT | AI coding provider |
+| Google Gemini | AI coding provider |
+| Cerebras | Fast AI inference |
+| Gemma 4 | Vision recognition |
+| Tailwind CSS v4 | UI styling |
+| MCP | External tool integration |
+| Playwright | Browser automation and testing |
+| Vitest | Unit and integration testing |
+
+---
+
+## 📂 Project Structure
+
+```text
+Autonomous-Coding-Agent/
+│
+├── app/
+│   ├── api/
+│   │   ├── agent/
+│   │   │   └── route.ts
+│   │   ├── config/
+│   │   ├── mcp/
+│   │   ├── preview/
+│   │   └── vision/
+│   │
+│   ├── recognize/
+│   ├── favicon.ico
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── components/
+│   ├── AgentLog.tsx
+│   ├── Composer.tsx
+│   ├── Header.tsx
+│   ├── Icon.tsx
+│   ├── ToolCallCard.tsx
+│   └── Workspace.tsx
+│
+├── lib/
+│   ├── fastApply.ts
+│   ├── mcp.ts
+│   ├── playwrightRunner.ts
+│   ├── preview.ts
+│   ├── router.ts
+│   ├── sandbox.ts
+│   ├── tools.ts
+│   ├── types.ts
+│   └── vision.ts
+│
+├── docs/
+│   ├── demo.gif
+│   └── demo.mp4
+│
+├── public/
+├── .env.example
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── next.config.ts
+├── tsconfig.json
+├── vitest.config.ts
+├── LICENSE
+└── README.md
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following before running the application:
+
+- Node.js 18 or higher.
+- npm.
+- Git.
+- E2B API key.
+- At least one supported LLM provider API key.
+
+### Step 1: Clone the repository
 
 ```bash
-git clone <this-repo>
-cd autonomous-coding-agent
+git clone https://github.com/HARSHA2005-code/Autonomous-Coding-Agent.git
+```
+
+### Step 2: Navigate into the project
+
+```bash
+cd Autonomous-Coding-Agent
+```
+
+### Step 3: Install dependencies
+
+```bash
 npm install
 ```
 
-Copy `.env.example` to `.env.local` and fill in your keys (`.env.local` is gitignored):
+### Step 4: Configure environment variables
+
+Create a `.env.local` file in the project root.
+
+Use the following configuration:
 
 ```env
 # Required
 E2B_API_KEY=your_e2b_api_key
 E2B_PLAYWRIGHT_TEMPLATE=qualitymax-playwright
 
-# At least one of these
+# At least one AI provider is required
 ANTHROPIC_API_KEY=your_anthropic_key
 OPENAI_API_KEY=your_openai_key
 GOOGLE_GENERATIVE_AI_API_KEY=your_google_key
-CEREBRAS_API_KEY=your_cerebras_key   # also powers the /recognize vision demo (Gemma 4)
+CEREBRAS_API_KEY=your_cerebras_key
 
-# Optional — Linear MCP (pre-configured tool in the agent)
+# Optional
 LINEAR_API_KEY=your_linear_key
 
-# Optional — override default models
+# Optional model configuration
 ANTHROPIC_MODEL=claude-opus-4-8
 OPENAI_MODEL=gpt-5
 GOOGLE_MODEL=gemini-3.1-pro-preview
 
-# Optional — set provider priority order (first available wins)
+# Optional provider priority
 ROUTER_ORDER=anthropic,openai,google,cerebras
-
-# Optional — additional MCP servers as JSON
-# MCP_SERVERS=[{"name":"my-server","url":"https://...","authToken":"..."}]
 ```
 
-Start the dev server:
+**API key resources:**
+
+- E2B: https://e2b.dev/
+- Anthropic: https://console.anthropic.com/
+- OpenAI: https://platform.openai.com/
+- Google AI: https://aistudio.google.com/
+- Cerebras: https://cloud.cerebras.ai/
+
+Never upload `.env.local` or actual API keys to GitHub.
+
+### Step 5: Start the development server
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+### Step 6: Open the application
 
-## Usage
+Visit:
 
-1. **Choose a model** — click the provider/model selector in the top-right header
-2. **Enter a repo URL** — any public GitHub repo (e.g. `https://github.com/vercel/next.js`)
-3. **Describe a task** — e.g. "Add a /health endpoint that returns `{status: ok}` and a test for it"
-4. **Click Run** — the agent streams its plan, commands, and file edits in the left panel
-5. **Follow the plan** — the **Plan** tab shows the agent's step-by-step breakdown and live progress
-6. **Inspect files** — the **Files** tab shows every file the agent touched; click to view/edit
-7. **Live preview** — if the agent starts a server, the **Preview** tab shows it in an iframe automatically. Click **Desktop** to instead watch a real Chrome browser render the app, streamed live over noVNC (spins up a separate desktop sandbox on demand)
+http://localhost:3000
 
-### Adding MCP servers
+---
 
-Click the plug icon in the header → enter a name, URL, and optional auth token. The server's tools are merged into the agent's tool set for the session.
+## 💻 How to Use
 
-### Stopping mid-run
+1. Start the application.
+2. Configure your E2B and AI provider credentials.
+3. Select an AI model from the provider selector.
+4. Enter a public GitHub repository URL.
+5. Describe the coding task.
+6. Click the Run button.
+7. Watch the agent create its execution plan.
+8. Monitor commands and file modifications.
+9. Inspect updated files in the Files tab.
+10. View the running application using the Preview tab.
 
-Click the **Stop** button to abort the current agent run. Stopping (and starting a new session) tears down every sandbox for the session — both the coding sandbox and any desktop-preview sandbox — so nothing is left running. Idle sandboxes are also auto-cleaned after 10 minutes.
+---
 
-## Architecture
+## 🧪 Testing
 
-```
-app/
-  page.tsx              # Main UI — chat log + workspace panel
-  api/agent/route.ts    # Streaming agent endpoint (Vercel AI SDK)
-  api/preview/route.ts  # User-initiated desktop preview: POST spins one up, DELETE tears sandboxes down
-lib/
-  sandbox.ts            # Coding-sandbox pool (session-scoped, 10-min idle timeout)
-  tools.ts              # Agent tool definitions (update_plan, run_command, read/write_file, apply_edit, expose_port)
-  preview.ts            # Dedicated desktop (noVNC) sandbox lifecycle — driven by the user, not the agent
-  fastApply.ts          # Fast Apply — AI-assisted targeted file edits
-  mcp.ts                # MCP client factory (built-in Linear + user-configured servers)
-  router.ts             # Multi-provider LLM router with automatic fallback
-components/
-  AgentLog.tsx          # Streaming message + tool call renderer
-  ToolCallCard.tsx      # Per-tool-call expandable card
-  Workspace.tsx         # Plan / Files / Preview tabs (file viewer + browser & noVNC previews)
-  Header.tsx            # Model selector, MCP config, new-session button
-  Composer.tsx          # Repo URL + task input
-```
+The project uses Vitest for testing.
 
-The agent runs inside a cloud sandbox: a real Linux VM with a full filesystem, shell, and internet access. Each browser session gets its own sandbox; idle sandboxes are cleaned up after 10 minutes.
-
-## Tests
+Run the test suite:
 
 ```bash
-npm test            # run the suite once (Vitest)
-npm run test:watch  # watch mode
+npm test
 ```
 
-The suite is deterministic and needs no credentials:
+Run tests in watch mode:
 
-- **Security validators** — exhaustive coverage of the live-preview URL guard (`assertSafeHttpUrl`): allows public hosts; rejects non-http(s) schemes, loopback/private/cloud-metadata hosts, IPv6 literals, the IP-notation SSRF bypasses (octal/hex/decimal), and trailing-dot tricks — plus `shellQuote` (command-injection guard).
-- **Route contract** — `POST`/`DELETE /api/preview` behaviour (success, 400 validation, 502 boot/validation failure, full teardown) with the sandbox layer mocked.
-- **Playwright runner** — generated Playwright specs are validated and run in the dedicated E2B template named by `E2B_PLAYWRIGHT_TEMPLATE`, so the agent does not install browser dependencies in the generic coding sandbox.
-- **Live sandbox smoke test** — an opt-in end-to-end (`lib/preview.e2e.test.ts`) that boots a real desktop sandbox, asserts the noVNC URL, and tears it down. It runs only when `E2B_API_KEY` is set, so CI stays deterministic.
+```bash
+npm run test:watch
+```
 
-## Live demo (bring your own key)
+The existing tests cover:
 
-**▶ Try it: https://autonomous-coding-agent-five.vercel.app**
+- Security validation.
+- URL safety checks.
+- Command injection protection.
+- Preview API functionality.
+- Playwright execution.
+- Sandbox preview lifecycle.
+- Vision processing.
 
-This app is **BYOK**: every API call can carry the visitor's own keys, supplied through the
-**Keys** panel in the header (E2B + at least one LLM provider). They're stored only in the
-visitor's browser (`localStorage`) and sent with each request — never persisted or logged on
-the server. The server falls back to its own env vars when present.
+Some live sandbox tests require E2B credentials.
 
-That makes it safe to host a public demo with **no server-side secrets at all**: deploy it
-with an empty environment, and each visitor runs the agent on their own E2B + LLM credentials
-(so they pay for their own sandbox + token usage, and there's no shared key to drain or abuse).
-When the server has no keys configured, the empty state nudges visitors to add their own.
+---
 
-> Why not a fully open, keys-included demo? Each run spins up a real cloud sandbox (arbitrary
-> code execution) and makes paid LLM calls — an open instance with shared keys is a cost and
-> abuse magnet. BYOK keeps the demo genuinely interactive without that exposure.
+## 🌐 Live Demo
 
-## Deploy to Vercel
+The original project provides a hosted demonstration:
+
+https://autonomous-coding-agent-five.vercel.app
+
+**Note:** This is the original project's hosted demo, not a deployment owned by this repository. It uses a Bring Your Own Key (BYOK) approach.
+
+---
+
+## 🚀 Deployment
+
+The application supports deployment using Vercel.
+
+Run:
 
 ```bash
 npx vercel
 ```
 
-For a **public BYOK demo**, you can deploy with an empty environment — visitors supply their
-own keys in the UI. To run on your own credentials instead, set the environment variables
-above in the Vercel project settings. The app has no database — all state is in-memory per
-request or client-side.
+Configure the required environment variables in your Vercel project settings.
 
-## Tech stack
+For public deployment, the application supports BYOK, allowing visitors to provide their own credentials through the interface.
 
-- [Next.js 16](https://nextjs.org) (App Router)
-- [Vercel AI SDK v6](https://sdk.vercel.ai) — streaming, tool use, multi-provider
-- [E2B JavaScript SDK](https://e2b.dev/docs/sdk/js) — cloud sandbox execution
-- [Tailwind CSS v4](https://tailwindcss.com)
-- TypeScript
+---
 
-## Contributing
+## 🔒 Security Considerations
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for setup and
-the pre-PR checks. To report a security issue, follow [SECURITY.md](SECURITY.md)
-rather than opening a public issue.
+- Sandbox execution uses E2B cloud infrastructure.
+- API credentials should never be committed to Git.
+- `.env.local` is excluded through `.gitignore`.
+- The application includes URL validation and command-injection safeguards.
+- Public deployments should use appropriate credential and execution controls.
+- Cloud sandbox and AI provider usage may incur charges.
 
-## License
+---
 
-[MIT](LICENSE) © QualityMax (Ruslan Strazhnyk)
+## 🔮 Future Enhancements
+
+- [ ] Add persistent project history.
+- [ ] Improve multi-agent collaboration.
+- [ ] Add support for additional AI providers.
+- [ ] Improve automated code quality analysis.
+- [ ] Add advanced debugging capabilities.
+- [ ] Introduce GitHub pull request integration.
+- [ ] Add enhanced project-level analytics.
+- [ ] Improve sandbox resource monitoring.
+
+---
+
+## 📚 Learning Outcomes
+
+This project demonstrates practical implementation of:
+
+- Autonomous AI agents.
+- Large Language Model integration.
+- Agent planning and execution.
+- Cloud sandbox environments.
+- Full-stack Next.js development.
+- TypeScript programming.
+- Real-time streaming interfaces.
+- Model Context Protocol integration.
+- AI-powered code generation.
+- Browser automation and testing.
+
+---
+
+## 👨‍💻 Original Project and Attribution
+
+This repository is a personal GitHub copy of the original open-source project.
+
+**Original Author:** Ruslan Strazhnyk (QualityMax)
+
+**Original Repository:**
+https://github.com/Quality-Max/autonomous-coding-agent
+
+**Original Ecosystem:**
+https://github.com/Quality-Max/qualitymax
+
+The original MIT license and attribution are retained in the `LICENSE` file.
+
+Please refer to the original license for redistribution and modification requirements.
+
+---
+
+<div align="center">
+
+### 🤖 Autonomous Coding Agent
+
+**Customized GitHub Repository by Harsha**
+
+GitHub: https://github.com/HARSHA2005-code
+
+*Exploring the future of autonomous AI-powered software development.*
+
+</div>
